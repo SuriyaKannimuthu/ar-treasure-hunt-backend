@@ -1,0 +1,17 @@
+services:
+  api:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      # Local only. Put a TLS proxy in front before exposing this.
+      - "127.0.0.1:${PORT:-3000}:3000"
+    environment:
+      # The default is for local use only.
+      ADMIN_API_KEY: ${ADMIN_API_KEY:-local-dev-admin-key}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - data:/data
+
+volumes:
+  data:
